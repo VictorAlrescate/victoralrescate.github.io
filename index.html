@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#fff7e8">
+<meta name="apple-mobile-web-app-title" content="Víctor al resCATe">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; connect-src 'self' https://ylqplyqhbzfdicakmbek.supabase.co; media-src https://ylqplyqhbzfdicakmbek.supabase.co blob:; img-src 'self' data: blob:; base-uri 'none'; object-src 'none'; form-action 'none'">
+<title>VÍCTOR AL RESCATE · Pineda de Mar</title>
+<link rel="icon" href="apple-touch-icon.png"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="preload" as="font" href="title.woff2" type="font/woff2" crossorigin>
+<link rel="preload" as="font" href="nunito.woff2" type="font/woff2" crossorigin>
+<style>@font-face{font-family:Jersey;src:url(title.woff2);font-display:block}
+@font-face{font-family:Nunito;src:url(nunito.woff2);font-weight:100 1000;font-display:block}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100dvh;background:#f4e4cc;color:#163f76;display:grid;place-items:center;font:800 16px/1.35 Nunito,system-ui,sans-serif}
+#gate{padding:max(26px,env(safe-area-inset-top)) clamp(16px,6vw,34px) max(22px,env(safe-area-inset-bottom));background:#fff7e8;width:min(100%,440px);min-height:100dvh;display:flex;flex-direction:column;justify-content:center;box-shadow:0 12px 50px #76422116}
+#gate [hidden]{display:none}
+#gate header{text-align:center}
+#gate img{border-radius:26%;box-shadow:0 4px #723f2e;display:block;margin:0 auto 17px}
+#gate header p{letter-spacing:.22em;font-size:11px;margin:0;color:#7b4429}
+#gate h1{font:400 clamp(29px,9.7vw,43px)/1 Jersey;margin:5px 0 23px;white-space:nowrap;letter-spacing:-.02em}
+#gate h1 span{color:#c75921}
+#gate nav{background:#f0dfc8;border-radius:14px;display:grid;grid-template-columns:1fr 1fr;padding:4px;margin-bottom:20px}
+#gate button{background:transparent;color:inherit;min-height:44px;font:900 16px Nunito,sans-serif;cursor:pointer;border:none;border-radius:11px}
+#gate button[aria-pressed=true]{background:#fffaf0;box-shadow:0 2px 3px #8e58332e}
+#gate label,#gate legend{display:block;font-weight:900;font-size:14px}
+#gate input:not([type=radio]){width:100%;margin:5px 0 15px;border-radius:12px;padding:12px;border:1.5px solid #d5b999;background:#fffef9;color:#163f76;font:700 16px Nunito,sans-serif;min-height:46px}
+#gate :focus-visible{outline:3px solid #3676bf;outline-offset:1px}
+#gate .play{width:100%;background:#7b4429;color:#fffaf0;min-height:50px;box-shadow:0 3px #572f20;font-size:17px}
+#gate fieldset{margin:0 0 15px;padding:0;border:0}
+#gate legend{padding:0 0 6px}
+#avatars{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}
+#avatars label{position:relative;cursor:pointer;min-height:42px}
+#avatars input{position:absolute;inset:0;opacity:0}
+#avatars svg{display:block;width:100%;padding:5px;border-radius:13px;background:#f5e8d6}
+#avatars input:checked+svg{background:#f7d8ac;box-shadow:0 0 0 2px #864630}
+#avatars input:focus-visible+svg{outline:3px solid #3676bf}
+#gate .notice{font:700 13px/1.45 Nunito,sans-serif;text-align:center;color:#5a6c81;margin:19px 6px 0;text-wrap:pretty}
+#gate #alerta{font-size:14px;color:#a52e20;margin:0 0 12px}
+#gate #alerta:empty{margin:0 0 6px}
+#gate #load{text-align:center}
+#gate progress{accent-color:#7b4429;width:55%;height:8px}
+@media(min-height:850px) and (min-width:520px){#gate{min-height:0;border-radius:28px;padding-block:42px}}
+@media(max-height:820px){#gate.crear header{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:15px}#gate.crear header img{width:48px;height:48px;margin:0}#gate.crear h1{font-size:min(7vw,31px);margin:2px 0 0}#gate.crear{padding-block:15px}#gate.crear input:not([type=radio]){margin-bottom:10px;padding-block:8px}}
+</style></head>
+<body>
+<section id="gate">
+<header><img width="92" height="92" src="apple-touch-icon.png" alt="Dos gatos asomados"><div><p>PINEDA DE MAR</p><h1>VÍCTOR AL RES<span>CAT</span>E</h1></div></header>
+<div id="access" hidden>
+<nav aria-label="Acceso"><button id="login" aria-pressed="true">Entrar</button><button id="signup" aria-pressed="false">Crear cuenta</button></nav>
+<form id="door" method="post">
+<div id="user" hidden>
+<label>Nombre o apodo<input name="nick" autocomplete="nickname" minlength="2" maxlength="18" placeholder="Tu nombre en la clasificación" required disabled></label>
+<fieldset><legend>Elige tu avatar</legend><div id="avatars"></div></fieldset></div>
+<label>Correo electrónico<input name="email" type="email" autocomplete="username" autocapitalize="none" inputmode="email" placeholder="nombre@ejemplo.com" required></label>
+<label>Contraseña<input name="password" type="password" minlength="8" maxlength="72" autocomplete="current-password" placeholder="8 caracteres como mínimo" required></label>
+<label id="code" hidden>Código de invitación<input name="invite" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Código familiar" required disabled></label>
+<p id="alerta" role="alert"></p>
+<button type="submit" class="play">Entrar al juego</button></form>
+<p class="notice">Acceso para familia y amigos. Solo se comparten el apodo, el avatar y los resultados.</p></div>
+<div id="load" role="status"><p>Preparando la aventura…</p><progress></progress></div>
+<noscript>Activa JavaScript para jugar.</noscript>
+</section>
+<script src="entrada-6ed9497eb8.js" defer></script></body></html>
